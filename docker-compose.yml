@@ -15,5 +15,7 @@ services:
     image: mysql:8.0
     environment:
       MYSQL_ROOT_PASSWORD: root
-    # 非 STRICT。web の mysql クライアント（MariaDB）から入れるよう、認証方式を古い形にする
-    command: --sql_mode=NO_ENGINE_SUBSTITUTION --default-authentication-plugin=mysql_native_password
+    command: --sql_mode=NO_ENGINE_SUBSTITUTION
+    # make db が、このコンテナの mysql クライアントで scripts/db-build.sh を流すため、リポジトリを読み取り専用でつなぐ
+    volumes:
+      - .:/work:ro
