@@ -1,0 +1,9 @@
+# 昔のファイルを当てる順。1 列目はファイル名、2 列目に skip とあれば当てない（シードに入っているもの）。
+# この一覧に無いファイルは、「YYYYMMDD_ で始まる」ものだけを名前の順に、一覧のあとに当てる。
+# 一覧に無く、YYYYMMDD_ で始まらないファイルがあれば、止まる。
+create_users_table.sql	skip
+create_posts_table.sql
+20022025_database_script.sql
+20250301_create_tags.sql
+20250301_add_tag_id_to_posts.sql
+20251104094033_add_index_to_users_email.sql

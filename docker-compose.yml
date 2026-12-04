@@ -1,7 +1,21 @@
 services:
   web:
     build: .
+    # 止めて起こしたとき、前回の server.pid が残っていると起動しないので消してから起動する
+    command: bash -c "rm -f tmp/pids/server.pid && bin/rails server -b 0.0.0.0"
     volumes:
       - .:/app
     ports:
       - "3000:3000"
+    depends_on:
+      - db
+
+  # database_scripts/ を当てる検証用の DB。Rails アプリ自体は SQLite のまま
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    command: --sql_mode=NO_ENGINE_SUBSTITUTION
+    # make db が、このコンテナの mysql クライアントで scripts/db-build.sh を流すため、リポジトリを読み取り専用でつなぐ
+    volumes:
+      - .:/work:ro
