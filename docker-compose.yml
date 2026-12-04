@@ -7,3 +7,13 @@ services:
       - .:/app
     ports:
       - "3000:3000"
+    depends_on:
+      - db
+
+  # database_scripts/ を当てる検証用の DB。Rails アプリ自体は SQLite のまま
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    # 非 STRICT。web の mysql クライアント（MariaDB）から入れるよう、認証方式を古い形にする
+    command: --sql_mode=NO_ENGINE_SUBSTITUTION --default-authentication-plugin=mysql_native_password
