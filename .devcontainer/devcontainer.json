@@ -1,0 +1,10 @@
+{
+  "name": "rails_tutorial",
+  "dockerComposeFile": ["../docker-compose.yml"],
+  "service": "web",
+  "workspaceFolder": "/app",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "Rails", "onAutoForward": "openPreview" }
+  }
+}
